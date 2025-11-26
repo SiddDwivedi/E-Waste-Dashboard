@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Waste Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>♻️ E-Waste Management Dashboard</h1>
+    <p>Interactive insights on recycling trends and waste categories.</p>
+
+    <div class="metrics">
+        {% for key, value in metrics.items() %}
+            <div class="card">
+                <h3>{{ key }}</h3>
+                <p>{{ value }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="charts">
+        {% for plot in plots %}
+            <img src="{{ url_for('static', filename=plot) }}" alt="plot">
+        {% endfor %}
+    </div>
+</body>
+</html>
